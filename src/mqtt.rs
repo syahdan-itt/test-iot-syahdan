@@ -64,14 +64,16 @@ pub async fn mqtt_task(stack: Stack<'static>) {
 
         println!("Berhasil terhubung ke Broker MQTT!");
 
-        // Loop kirim data berkala
+        // Kirim status online ke topic MQTT yang ditentukan.
         loop {
             let topic = unsafe {
-                TopicName::new_unchecked(MqttString::from_slice("esp32/test").unwrap())
+                TopicName::new_unchecked(
+                    MqttString::from_slice("/syahdan-yhhhj08767654/test").unwrap(),
+                )
             };
             let res = client.publish(
                 &PublicationOptions { retain: false, topic, qos: QoS::AtLeastOnce },
-                Bytes::from(&b"Halo dari src/mqtt.rs"[..]),
+                Bytes::from(&br#"{"status":"online"}"#[..]),
             ).await;
 
             match res {
